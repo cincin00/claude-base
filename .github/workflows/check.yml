@@ -10,10 +10,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # mise.toml 의 [tools] 에 적힌 런타임 설치 (node, python, uv 등)
-      - uses: jdx/mise-action@v2
+      - uses: jdx/mise-action@v5
 
       - name: 의존성 설치
         run: ./scripts/each-app.sh install

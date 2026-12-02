@@ -1,0 +1,20 @@
+# MySQL. /add-service 가 {{VERSION}} 을 채워 compose/mysql.yaml 로 복사합니다 (예: 8.4).
+services:
+  mysql:
+    image: mysql:{{VERSION}}
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?.env 에 MYSQL_ROOT_PASSWORD 를 적어 주세요}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-app}
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql-data:

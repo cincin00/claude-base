@@ -1,0 +1,13 @@
+# Docker 앱 하나의 compose 틀. /new-app 이 compose/<앱>.yaml 로 복사해 {{ }} 를 채웁니다.
+#   {{APP}}     앱 폴더 이름 (= 서비스 이름. each-app.sh 가 이 이름으로 컨테이너를 찾습니다)
+#   {{PORT}}    앱이 쓰는 포트 (포트가 필요 없는 앱은 ports 블록을 지웁니다)
+#   {{COMMAND}} 개발 서버 실행 명령 (예: php -S 0.0.0.0:8000 -t public / C 앱은 sleep infinity)
+services:
+  {{APP}}:
+    build: ./apps/{{APP}}
+    working_dir: /app
+    volumes:
+      - ./apps/{{APP}}:/app      # 코드를 고치면 다시 빌드하지 않아도 바로 반영됨
+    ports:
+      - "127.0.0.1:{{PORT}}:{{PORT}}"
+    command: {{COMMAND}}

@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# 커밋 메시지 첫 줄 형식 검사:  <종류>: <요약>   또는   <종류>(<범위>): <요약>
+# 종류: feat fix refactor docs test chore style perf build ci revert
+# 요약은 한국어든 영어든 괜찮습니다. 예)  feat(api): 로그인 API 추가
+# 건너뛰기: git commit --no-verify
+
+first="$(grep -v '^[[:space:]]*#' "$1" | sed -n '1p')"
+
+# 병합, 되돌리기, fixup/squash 는 자동으로 만들어지는 메시지라 통과
+case "$first" in
+  "Merge "*|"Revert "*|"fixup! "*|"squash! "*) exit 0 ;;
+esac
+
+if printf '%s' "$first" | grep -Eq '^(feat|fix|refactor|docs|test|chore|style|perf|build|ci|revert)(\([A-Za-z0-9._/-]+\))?!?: .+'; then
+  exit 0
+fi
+
+cat >&2 <<MSG
+✗ 커밋 메시지 형식이 맞지 않습니다.
+   받은 첫 줄: $first
+   형식:       <종류>: <요약>      예) fix: 로그인 실패 시 오류 문구 수정
+   종류:       feat fix refactor docs test chore style perf build ci revert
+MSG
+exit 1

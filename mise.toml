@@ -2,11 +2,22 @@
 # 언어를 추가하면 /add-language 가 아래 [tools] 에 줄을 추가합니다.
 # mise 를 쓰지 않는다면 이 파일은 무시해도 됩니다.
 
+# 실제로 받은 정확한 버전을 mise.lock 에 기록 (mise.lock 도 Git 에 올립니다)
+[settings]
+lockfile = true
+
+# 버전은 /bootstrap, /add-language 가 사용자와 확인한 뒤 숫자로 적습니다.
+# latest 는 쓰지 않습니다 (시간이 지나면 같은 프로젝트가 다른 버전으로 설치됨).
+# 예) (숫자는 모양을 보여 주는 예시일 뿐입니다)
+#   node   = "22"
+#   python = "3.12"
+#   uv     = "0.9"
+#   pnpm   = "10"
 [tools]
-# node = "22"
-# python = "3.12"
-# uv = "latest"
-# jq = "latest"
+
+[tasks.setup]
+description = "Git 훅 켜기 (커밋 전 검사, 커밋 메시지 규칙). 복사한 뒤 한 번 실행"
+run = "git config core.hooksPath .githooks"
 
 [tasks.install]
 description = "모든 앱의 의존성 설치"

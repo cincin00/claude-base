@@ -1,0 +1,8 @@
+# 프로젝트 전체 compose. 서비스와 Docker 앱은 compose/ 폴더의 파일로 나누고 여기서 불러옵니다.
+# (/new-app 과 /add-service 가 아래 include 목록에 줄을 추가합니다)
+# 비밀 값은 .env 에서 읽습니다. 이름은 .env.example 에 있습니다.
+name: {{프로젝트 이름}}
+
+include:
+  # - path: compose/mysql.yaml
+  #   project_directory: .

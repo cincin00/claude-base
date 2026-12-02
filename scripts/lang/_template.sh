@@ -18,6 +18,11 @@ LANG_NAME="example"
 LANG_EXTS="ex exs"                 # 이 언어 파일 확장자 (소문자, 공백 구분)
 LANG_MARKERS="mix.exs"             # 앱 폴더에 이 파일이 있으면 이 언어 앱으로 판단
 
+# (선택) Docker 앱용. 앱 폴더에 Dockerfile 이 있으면 each-app.sh 가 위 lang_install/lang_check 대신
+# 아래 명령을 compose 서비스 안에서 실행합니다. Docker 로 돌리는 언어(PHP, C 등)만 채웁니다.
+# LANG_DOCKER_INSTALL="mix deps.get"
+# LANG_DOCKER_CHECK="mix format --check-formatted && mix test"
+
 # 파일 하나 포맷 (훅에서 호출)
 lang_format() {
   have mix || return 0

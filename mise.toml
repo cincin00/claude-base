@@ -1,0 +1,17 @@
+# 프로젝트에서 쓰는 도구 버전을 고정합니다 (mise: https://mise.jdx.dev)
+# 언어를 추가하면 /add-language 가 아래 [tools] 에 줄을 추가합니다.
+# mise 를 쓰지 않는다면 이 파일은 무시해도 됩니다.
+
+[tools]
+# node = "22"
+# python = "3.12"
+# uv = "latest"
+# jq = "latest"
+
+[tasks.install]
+description = "모든 앱의 의존성 설치"
+run = "./scripts/each-app.sh install"
+
+[tasks.check]
+description = "모든 앱 검사 (포맷 확인, 린트, 타입, 테스트)"
+run = "./scripts/each-app.sh check"

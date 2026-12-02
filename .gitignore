@@ -1,0 +1,35 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# 개인 설정 (Claude Code)
+CLAUDE.local.md
+.claude/settings.local.json
+
+# 원본 자료 (용량이 크고 개인 자료일 수 있음)
+inbox/*
+!inbox/.gitkeep
+
+# 변환 결과 중 이미지·프레임 (마크다운만 커밋)
+context/**/media/
+
+# 언어별 산출물
+node_modules/
+dist/
+build/
+.next/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+coverage/
+
+# 운영체제·에디터
+.DS_Store
+Thumbs.db
+.idea/
